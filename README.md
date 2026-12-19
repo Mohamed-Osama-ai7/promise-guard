@@ -1,6 +1,8 @@
-# 🛡️ Promise Guard
+# Promise Guard
 
-**AI-powered commitment tracking and risk assessment system** that analyzes corporate promises, pledges, and commitments to extract key details, evaluate sentiment, and predict fulfillment risk.
+**Finds commitments in text and follows whether they were kept.** It extracts who promised what and by when, scores the tone, and estimates the risk that the promise is missed.
+
+**Status:** prototype · [Case study](https://mohamed-osama-ai.vercel.app/projects/promiseguard-ai)
 
 Promise Guard processes text from press releases, speeches, earnings calls, and corporate documents to identify commitments made by entities, extract deadlines, assess delivery confidence, and flag high-risk promises using machine learning models.
 
@@ -12,7 +14,7 @@ Promise Guard processes text from press releases, speeches, earnings calls, and 
   - pandas – data processing and manipulation
   - plotly – interactive data visualizations
   - scikit-learn – machine learning models (TF-IDF vectorization, Random Forest classification)
-  - transformers – sentiment analysis with RoBERTa
+  - transformers, sentence-transformers – sentiment with RoBERTa and text similarity with MiniLM, in the notebook only
 
 ## How It's Organized
 
@@ -40,7 +42,7 @@ Promise Guard processes text from press releases, speeches, earnings calls, and 
 
 The system operates as two integrated pipelines:
 
-1. **Neural Engine (Real-time Analysis):** Accepts user text input and runs three processing modes—**[EXTRACT]** to parse entity, commitment, and deadline; **[SENTIMENT]** to score the tone (-1.0 to +1.0) for ambition/hesitancy; and **[RISK]** to flag conditional language and predict delivery feasibility using radar charts and confidence scores.
+1. **Neural Engine (live analysis, rule-based):** Accepts user text input and runs three processing modes—**[EXTRACT]** to parse entity, commitment, and deadline; **[SENTIMENT]** to score the tone (-1.0 to +1.0) for ambition/hesitancy; and **[RISK]** to flag conditional language and predict delivery feasibility using radar charts and confidence scores.
 
 2. **Global Telemetry (Exploratory Dashboard):** Visualizes historical promise data across entities and categories using treemaps, scatter plots, and timelines. Filters by entity and risk level. Shows metrics like active promises, average confidence, high-risk count, and delayed status.
 
@@ -50,11 +52,11 @@ The text analysis in app.py uses lightweight regex-based NLP for extraction (dat
 
 ### Prerequisites
 - Python 3.8+
-- Required packages: `streamlit`, `pandas`, `plotly`, `scikit-learn`, `transformers`
+- Required packages: `streamlit`, `pandas`, `plotly`, `scikit-learn`; for the notebook also `transformers` and `sentence-transformers`
 
 ### Install Dependencies
 ```bash
-pip install streamlit pandas plotly scikit-learn transformers
+pip install streamlit pandas plotly scikit-learn transformers sentence-transformers
 ```
 
 ### Run the Streamlit Dashboard
